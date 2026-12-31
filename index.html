@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'Écho du Bois</title>
+<meta name="claude:search" content="Galerie d'astrophotographie du ciel profond photographiee depuis la foret de la Montagne Noire, dans l'Aude. Chaque image est montree en grand sur fond noir avec ses donnees de prise de vue : temps d'integration, nombre de poses empilees, filtre, dates et duree du calcul d'empilement. On y voit la Tete de Cheval et la nebuleuse de la Flamme, la nebuleuse de l'Haltere, la galaxie du Feu d'Artifice, la nebuleuse de l'Helice, l'amas d'Hercule, la Voie lactee en Sardaigne, au Pic du Midi et au Pic de Nore, le lac des Pises, la comete Tsuchinshan-ATLAS au-dessus du lac de Laprade au crepuscule, la comete NEOWISE a l'aube en deux vues, la Voie lactee au-dessus d'un vieux tracteur, les Pleiades, les Dentelles du Cygne et la nebuleuse Omega. Ressemble au portfolio en ligne d'un astrophotographe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* Monde sombre unique : les images sont sur fond noir, la page l'est aussi.
+     Mise en page : une colonne centree, image a son format naturel puis sa fiche de donnees. */
+  :root{
+    --fond:#06070c; --fond-carte:#0d1017; --trait:#1c212e;
+    --texte:#e9e7e2; --discret:#8992a6; --ambre:#c8883f; --oiii:#52a8a0;
+    --display:"Cormorant Garamond",Georgia,serif;
+    --corps:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fond);color:var(--texte);font-family:var(--corps);font-weight:300;line-height:1.6}
+  img{max-width:100%;display:block}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+  .bandeau{max-width:920px;margin:0 auto;padding:76px 20px 44px}
+  .bandeau h1{font-family:var(--display);font-weight:300;font-size:clamp(2.8rem,8vw,4.6rem);line-height:1;margin:0;text-wrap:balance}
+  .bandeau .lieu{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ambre);margin:0 0 16px}
+  .bandeau p{max-width:58ch;color:var(--discret);margin:26px 0 0}
+  .bandeau em{font-family:var(--display);font-style:italic;font-size:1.15em;color:var(--texte)}
+  .maj{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:30px 0 0;
+       font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--discret)}
+  .maj .point{width:6px;height:6px;border-radius:50%;background:var(--ambre);flex:none}
+  .maj b{font-weight:500;color:var(--texte);letter-spacing:.16em}
+</style>
+<style>
+  .embleme{display:block;width:72px;height:72px;margin:0 0 26px}
+  @media (max-width:640px){.embleme{width:60px;height:60px;margin-bottom:20px}}
+</style>
+<header class="bandeau">
+  <svg class="embleme" viewBox="0 0 100 100" role="img" aria-label="Trois arbres sous les etoiles">
+    <circle cx="50" cy="50" r="46" fill="none" stroke="#c8883f" stroke-width="1" opacity=".5"/>
+    <g fill="#e8d9c0">
+      <circle cx="33" cy="24" r=".9" opacity=".75"/>
+      <circle cx="58" cy="19" r=".7" opacity=".55"/>
+      <circle cx="70" cy="31" r=".9" opacity=".7"/>
+      <circle cx="24" cy="39" r=".7" opacity=".5"/>
+      <circle cx="47" cy="30" r=".7" opacity=".5"/>
+      <circle cx="79" cy="46" r=".8" opacity=".55"/>
+      <circle cx="20" cy="55" r=".7" opacity=".45"/>
+      <circle cx="63" cy="41" r=".6" opacity=".4"/>
+      <circle cx="40" cy="43" r=".6" opacity=".4"/>
+      <circle cx="86" cy="60" r=".6" opacity=".35"/>
+      <circle cx="15" cy="47" r=".6" opacity=".35"/>
+    </g>
+    <defs>
+      <radialGradient id="haloEtoile">
+        <stop offset="0" stop-color="#c8883f" stop-opacity=".5"/>
+        <stop offset="1" stop-color="#c8883f" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="50" cy="17.5" r="6" fill="url(#haloEtoile)"/>
+    <g fill="#c8883f">
+      <path d="M50 8.2 Q50.7 15.5 51.4 16.5 Q52.4 17.1 59 17.5 Q52.4 17.9 51.4 18.5 Q50.7 19.5 50 26.8 Q49.3 19.5 48.6 18.5 Q47.6 17.9 41 17.5 Q47.6 17.1 48.6 16.5 Q49.3 15.5 50 8.2 Z"/>
+      <path d="M50 12.6 Q50.4 16.1 50.8 16.8 Q51.5 17.3 55 17.5 Q51.5 17.7 50.8 18.2 Q50.4 18.9 50 22.4 Q49.6 18.9 49.2 18.2 Q48.5 17.7 45 17.5 Q48.5 17.3 49.2 16.8 Q49.6 16.1 50 12.6 Z" transform="rotate(45 50 17.5)" opacity=".8"/>
+    </g>
+    <circle cx="50" cy="17.5" r="1.1" fill="#f3e6cf"/>
+    <g fill="#e8d9c0" opacity=".92">
+      <path d="M28 54 L23.5 63 L25.5 63 L21 71 L23 71 L18 78 L38 78 L33 71 L35 71 L30.5 63 L32.5 63 Z"/>
+      <path d="M50 46 L44 57 L46.5 57 L41 67 L44 67 L37 78 L63 78 L56 67 L59 67 L53.5 57 L56 57 Z"/>
+      <path d="M72 54 L67.5 63 L69.5 63 L65 71 L67 71 L62 78 L82 78 L77 71 L79 71 L74.5 63 L76.5 63 Z"/>
+    </g>
+    <path d="M12 78.6 Q50 75.4 88 78.6" fill="none" stroke="#c8883f" stroke-width="1" opacity=".5"/>
+  </svg>
+  <p class="lieu">Les Martys · Montagne Noire · Aude</p>
+  <h1>L'Écho du Bois</h1>
+  <p><em>Au-dessus de la forêt court une ligne où la cime des hêtres rencontre les étoiles. Ces images naissent de cette rencontre.</em> La plupart sont prises depuis la forêt et ses lacs, sous un ciel de classe 3 à 4. Quelques-unes viennent de nuits passées plus loin. Les unes sont des grands angles au reflex, le paysage sous le ciel en une seule pose. Les autres sont du ciel profond au télescope, l'addition de centaines de poses de dix secondes empilées une à une.</p>
+  <p class="maj"><span class="point"></span>Mise à jour le <b>31 décembre 2026</b><span>20 images</span></p>
+  <p class="maj"><span class="arr">Dernières arrivées</span><a href="#pises3">Le reflet</a><a href="#ngc1023">NGC 1023</a><a href="#m13">L'amas d'Hercule</a></p>
+</header>
+
+<style>
+  .oeuvre{scroll-margin-top:28px}
+  .neuf{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ambre);
+        border:1px solid var(--ambre);border-radius:2px;padding:3px 7px 2px;align-self:center;opacity:.85}
+  .maj a{color:var(--texte);text-decoration:none;border-bottom:1px solid var(--trait);
+         padding-bottom:2px;transition:border-color .25s ease}
+  .maj a:hover,.maj a:focus-visible{border-color:var(--ambre)}
+  .maj .arr{color:var(--discret)}
+</style>
+
+<style>
+  .oeuvre{max-width:920px;margin:0 auto;padding:0 20px 84px}
+  .oeuvre figure{margin:0}
+  .oeuvre img{width:100%;height:auto;border-radius:2px}
+  .titre{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:28px 0 4px}
+  .titre h2{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,4.4vw,2.7rem);margin:0;line-height:1.1}
+  .titre .cat{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--oiii)}
+  .oeuvre figcaption{color:var(--discret);max-width:62ch;margin:0 0 26px}
+  .fiche{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:1px;background:var(--trait);border:1px solid var(--trait);border-radius:2px}
+  .fiche div{background:var(--fond-carte);padding:14px 16px}
+  .fiche dt{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--discret);margin:0 0 3px}
+  .fiche dd{margin:0;font-size:1.02rem;font-variant-numeric:tabular-nums}
+  .fiche .fort{color:var(--ambre)}
+  .fiche .logis{font-size:.88rem;line-height:1.35}
+</style>
+
+<section class="oeuvre" id="ic434">
+  <figure>
+    <img src="ic434.jpg" alt="La Tete de Cheval en silhouette sur un mur d'hydrogene rouge, avec la nebuleuse de la Flamme" width="1400" height="1400">
+    <div class="titre"><h2>La Tête de Cheval</h2><span class="cat">IC 434</span></div>
+    <figcaption>Un pilier de poussière froide se découpe sur IC 434, un mur d'hydrogène ionisé par Sigma Orionis. La nébuleuse de la Flamme occupe le coin supérieur gauche, barrée par sa fissure sombre. Entre les deux brille Alnitak, l'étoile orientale de la ceinture d'Orion. Le cheval lui-même mesure trois années-lumière de haut. Les premières poses ont été prises depuis le sommet du Pic du Midi, dans la nuit du 4 au 5 décembre, les suivantes depuis Les Martys onze jours plus tard.</figcaption>
+    <dl class="fiche">
+      <div><dt>Intégration</dt><dd class="fort">3 h 33</dd></div>
+      <div><dt>Images empilées</dt><dd>1 281</dd></div>
+      <div><dt>Pose unitaire</dt><dd>10 s</dd></div>
+      <div><dt>Nuits</dt><dd>2, en 4 sessions</dd></div>
+      <div><dt>Lieux</dt><dd>Pic du Midi, Les Martys</dd></div>
+      <div><dt>Filtre</dt><dd>Dual Band</dd></div>
+      <div><dt>Calcul Siril</dt><dd>5 h 02</dd></div>
+      <div><dt>Dates</dt><dd>4 et 15 déc. 2026</dd></div>
+      <div><dt>Logiciels</dt><dd class="logis">Singularity, Siril, Photoshop</dd></div>
+    </dl>
+  </figure>
+</section>
+
+<section class="oeuvre" id="m27">
+  <figure>
+    <img src="m27.jpg" alt="La nebuleuse de l'Haltere, coeur turquoise et bords rouges, dans un champ d'etoiles" width="1100" height="1100">
+    <div class="titre"><h2>L'Haltère</h2><span class="cat">M 27</span></div>
+    <figcaption>Une étoile en fin de vie qui a soufflé ses couches externes dans l'espace. Le cœur turquoise est l'oxygène ionisé par ce qui reste de l'astre, les bords rouges l'hydrogène plus froid. Charles Messier la découvrit en 1764, la première nébuleuse de ce genre jamais repérée.</figcaption>
+    <dl class="fiche">
+      <div><dt>Intégration</dt><dd class="fort">41 min</dd></div>
+      <div><dt>Images empilées</dt><dd>248</dd></div>
+      <div><dt>Pose unitaire</dt><dd>10 s</dd></div>
+      <div><dt>Nuits</dt><dd>1</dd></div>
+      <div><dt>Lieu</dt><dd>Les Martys, Aude</dd></div>
+      <div><dt>Filtre</dt><dd>Dual Band</dd></div>
+      <div><dt>Calcul Siril</dt><dd>1 h 36</dd></div>
+      <div><dt>Date</dt><dd>31 oct. 2026</dd></div>
+      <div><dt>Logiciels</dt><dd class="logis">Singularity, Siril, Photoshop</dd></div>
+    </dl>
+  </figure>
+</section>
+
+<section class="oeuvre" id="comete">
+  <figure>
+    <img src="comete.jpg" alt="La comete Tsuchinshan-ATLAS et sa queue au-dessus du lac de Laprade au crepuscule" width="933" height="1400">
+    <div class="titre"><h2>La comète Tsuchinshan-ATLAS</h2><span class="cat">C/2023 A3</span></div>
+    <figcaption>Venue du nuage d'Oort, elle a frôlé le Soleil le 27 septembre 2024 puis est passée au plus près de la Terre le 12 octobre, à 71 millions de kilomètres. Sa visite précédente remonte à quelque quatre-vingt mille ans. Ce soir-là, l'eau du lac de Laprade, à quelques kilomètres de la maison, était étale.</figcaption>
+    <dl class="fiche">
+      <div><dt>Pose</dt><dd class="fort">5 s, unique</dd></div>
+      <div><dt>Sensibilité</dt><dd>ISO 5000</dd></div>
+      <div><dt>Focale</dt><dd>28 mm</dd></div>
+      <div><dt>Ouverture</dt><dd>f/3,5</dd></div>
+      <div><dt>Boîtier</dt><dd>Nikon D850</dd></div>
+      <div><dt>Lieu</dt><dd>Lac de Laprade</dd></div>
+      <div><dt>Date</dt><dd>19 oct. 2024, 20 h 52</dd></div>
+      <div><dt>Logiciels</dt><dd class="logis">Camera Raw, Photoshop</dd></div>
+    </dl>
+  </figure>
+</section>
+
+<section class="oeuvre" id="helix">
+  <figure>
+    <img src="helix.jpg" alt="La nebuleuse de l'Helice, anneau rouge et coeur bleu, dans un champ d'etoiles" width="1173" height="1400">
+    <div class="titre"><h2>L'Hélice</h2><span class="cat">NGC 7293</span></div>
+    <figcaption>Une étoile mourante vue par le pôle, dont les couches expulsées forment un anneau presque parfait. Le rouge est l'hydrogène des bords extérieurs, le bleu l'oxygène plus chaud du centre. C'est l'une des nébuleuses de ce type les plus proches de nous, et elle s'étend sur près de la moitié du diamètre apparent de la Lune.</figcaption>
+    <dl class="fiche">
+      <div><dt>Instrument</dt><dd class="fort">Vespera Pro 2</dd></div>
+      <div><dt>Champ</dt><dd>1,6° × 1,6°</dd></div>
+      <div><dt>Lieu</dt><dd>Les Martys, Aude</dd></div>
+      <div><dt>Logiciels</dt><dd class="logis">Singularity, SkyColor</dd></div>
+    </dl>
+  </figure>
+</section>
+
+<section class="oeuvre" id="neowise">
+  <figure>
+    <img src="neowise.jpg" alt="La comete NEOWISE et ses deux queues a l'aube, au-dessus d'une crete boisee" width="1400" height="761">
+    <div class="titre"><h2>La comète NEOWISE</h2><span class="cat">C/2020 F3</span></div>
+    <figcaption>Découverte le 27 mars 2020 par le télescope spatial WISE dont elle porte le nom, elle est passée au plus près du Soleil le 3 juillet sans se désagréger. Dix jours plus tard, elle se levait avant l'aube au nord-est, dans le Cocher. On distingue ses deux queues : la poussière, large et dorée, légèrement incurvée, puis les ions, plus fine et bleutée. L'astre très brillant sur la droite est Vénus, l'amas au-dessus les Pléiades.</figcaption>
+    <dl class="fiche">
+      <div><dt>Pose</dt><dd class="fort">2,5 s, unique</dd></div>
+      <div><dt>Sensibilité</dt><dd>ISO 6400</dd></div>
+      <div><dt>Focale</dt><dd>28 mm</dd></div>
+      <div><dt>Ouverture</dt><dd>f/3,5</dd></div>
+      <div><dt>Boîtier</dt><dd>Nikon D850</dd></div>
+      <div><dt>Lieu</dt><dd>Baronnies provençales</dd></div>
+      <div><dt>Date</dt><dd>13 juil. 2020, 4 h 30</dd></div>
+      <div><dt>Logiciels</dt><dd class="logis">Camera Raw, ACDSee</dd></div>
+    </dl>
+  </figure>
+</section>
+
+<section class="oeuvre" id="neowise2">
+  <figure>
+    <img src="neowise2.jpg" alt="La comete NEOWISE au teleobjectif au-dessus d'une crete boisee" width="1400" height="933">
+    <div class="titre"><h2>NEOWISE, la veille au matin</h2><span class="cat">C/2020 F3</span></div>
+    <figcaption>La même comète vingt-quatre heures plus tôt, au téléobjectif. Le champ est presque quatre fois plus serré que sur la vue précédente, ce qui détache la tête du départ des deux queues. Le Soleil se lèvera une heure et demie après la pose.</figcaption>
+    <dl class="fiche">
+      <div><dt>Pose</dt><dd class="fort">3 s, unique</dd></div>
+      <div><dt>Sensibilité</dt><dd>ISO 6400</dd></div>
+      <div><dt>Focale</dt><dd>105 mm</dd></div>
+      <div><dt>Ouverture</dt><dd>f/5,6</dd></div>
+      <div><dt>Boîtier</dt><dd>Nikon D850</dd></div>
+      <div><dt>Lieu</dt><dd>Baronnies provençales</dd></div>
+      <div><dt>Date</dt><dd>12 juil. 2020, 4 h 23</dd></div>
+      <div><dt>Logiciels</dt><dd class="logis">Camera Raw, Photoshop</dd></div>
+    </dl>
+  </figure>
+</section>
+
+<section class="oeuvre" id="m45">
+  <figure>
+    <img src="m45.jpg" alt="Les Pleiades, etoiles bleues entourees de voiles de poussiere" width="1400" height="1400">
+    <div class="titre"><h2>Les Pléiades</h2><span class="cat">M 45</span></div>
+    <figcaption>Un amas de jeunes étoiles bleues de cent millions d'années, à quatre cent cinquante années-lumière. Les voiles qui les entourent ne sont pas les restes de leur nuage d'origine, mais un nuage de poussière indépendant que l'amas traverse en ce moment. Leur bleu vient de la diffusion, exactement comme celui du ciel de jour. Prises sans filtre, les couleurs sont réelles.</figcaption>
+    <dl class="fiche">
+      <div><dt>Intégration</dt><dd class="fort">39 min</dd></div>
+      <div><dt>Images empilées</dt><dd>234</dd></div>
+      <div><dt>Pose unitaire</dt><dd>10 s</dd></div>
+      <div><dt>Nuits</dt><dd>1</dd></div>
+      <div><dt>Lieu</dt><dd>Les Martys, Aude</dd></div>
+      <div><dt>Filtre</dt><dd>aucun</dd></div>
+      <div><dt>Calcul Siril</dt><dd>1 h 35</dd></div>
+      <div><dt>Date</dt><dd>7 nov. 2026</dd></div>
+      <div><dt>Logiciels</dt><dd class="logis">Singularity, Siril, Photoshop</dd></div>
+    </dl>
+  </figure>
+</section>
+
+<section class="oeuvre" id="tracteur">
+  <figure>
+    <img src="tracteur.jpg" alt="La Voie lactee au-dessus d'un vieux tracteur eclaire a la lampe" width="933" height="1400">
+    <div class="titre"><h2>La Voie lactée et le vieux tracteur</h2><span class="cat">Sagittaire</span></div>
+    <figcaption>Le bulbe de notre galaxie, plein sud vers minuit en juillet. Les traînées sombres qui le barrent sont des nuages de poussière interstellaire vus en silhouette devant les milliards d'étoiles du disque. Le tracteur a été peint à la lampe pendant les quinze secondes de pose.</figcaption>
+    <dl class="fiche">
+      <div><dt>Pose</dt><dd class="fort">15 s, unique</dd></div>
+      <div><dt>Sensibilité</dt><dd>ISO 8000</dd></div>
+      <div><dt>Focale</dt><dd>15 mm</dd></div>
+      <div><dt>Ouverture</dt><dd>f/2,8</dd></div>
+      <div><dt>Boîtier</dt><dd>Nikon D850</dd></div>
+      <div><dt>Lieu</dt><dd>Baronnies provençales</dd></div>
+      <div><dt>Date</dt><dd>13 juil. 2020, 0 h 05</dd></div>
+      <div><dt>Logiciels</dt><dd class="logis">Camera Raw, Photoshop</dd></div>
+    </dl>
+  </figure>
+</section>
+
+<section class="oeuvre" id="ngc6946">
+  <figure>
+    <img src="ngc6946.jpg" alt="La galaxie du Feu d'Artifice en bas du champ, un amas ouvert en haut a droite" width="1400" height="788">
+    <div class="titre"><h2>Le Feu d'Artifice</h2><span class="cat">NGC 6946</span></div>
+    <figcaption>Une galaxie spirale vue de face, à une vingtaine de millions d'années-lumière. On la surnomme ainsi parce qu'elle a produit une dizaine de supernovae en un siècle, un record. L'amas d'étoiles en haut à droite, NGC 6939, n'a rien à voir avec elle : il appartient à notre propre galaxie et se trouve mille fois plus près.</figcaption>
+    <dl class="fiche">
+      <div><dt>Intégration</dt><dd class="fort">2 h 58</dd></div>
+      <div><dt>Images empilées</dt><dd>1 071</dd></div>
+      <div><dt>Pose unitaire</dt><dd>10 s</dd></div>
+      <div><dt>Nuits</dt><dd>1</dd></div>
+      <div><dt>Lieu</dt><dd>Les Martys, Aude</dd></div>
+      <div><dt>Filtre</dt><dd>Dual Band</dd></div>
+      <div><dt>Calcul Siril</dt><dd>4 h 03</dd></div>
+      <div><dt>Date</dt><dd>6 nov. 2026</dd></div>
+      <div><dt>Logiciels</dt><dd class="logis">Singularity, Siril, Photoshop</dd></div>
+    </dl>
+  </figure>
+</section>
+
+<section class="oeuvre" id="picdumidi">
+  <figure>
+    <img src="picdumidi.jpg" alt="La Voie lactee au-dessus des coupoles et de l'antenne de l'observatoire du Pic du Midi" width="933" height="1400">
+    <div class="titre"><h2>Une nuit au Pic du Midi</h2><span class="cat">Grand angle</span></div>
+    <figcaption>Les coupoles de l'observatoire et son antenne se découpent sous la Voie lactée d'automne. La tache ovale, à gauche vers le milieu de l'image, est la galaxie d'Andromède. Elle se trouve à deux millions et demi d'années-lumière et reste l'objet le plus lointain qu'un œil humain puisse voir sans instrument.</figcaption>
+    <dl class="fiche">
+      <div><dt>Pose</dt><dd class="fort">15 s</dd></div>
+      <div><dt>Sensibilité</dt><dd>16000 ISO</dd></div>
+      <div><dt>Focale</dt><dd>14 mm</dd></div>
+      <div><dt>Ouverture</dt><dd>f/2,8</dd></div>
+      <div><dt>Boîtier</dt><dd>Nikon D850</dd></div>
+      <div><dt>Lieu</dt><dd>Pic du Midi, 2 877 m</dd></div>
+      <div><dt>Date</dt><dd>4 déc. 2026, 23 h 42</dd></div>
+      <div><dt>Logiciels</dt><dd class="logis">Camera Raw, ACDSee</dd></div>
+    </dl>
+  </figure>
+</section>
+
+<section class="oeuvre" id="ngc6992">
+  <figure>
+    <img src="ngc6992.jpg" alt="Les Dentelles du Cygne, filaments bleus et roses sur un champ d'etoiles" width="1400" height="788">
+    <div class="titre"><h2>Les Dentelles du Cygne</h2><span class="cat">NGC 6992</span></div>
+    <figcaption>Ce qui reste d'une étoile qui a explosé il y a une dizaine de milliers d'années, à 2 400 années-lumière. L'onde de choc balaie toujours le gaz interstellaire. Le rose est l'hydrogène, le bleu l'oxygène ionisé sur le front du choc.</figcaption>
+    <dl class="fiche">
+      <div><dt>Intégration</dt><dd class="fort">5 h 22</dd></div>
+      <div><dt>Images empilées</dt><dd>1 931</dd></div>
+      <div><dt>Pose unitaire</dt><dd>10 s</dd></div>
+      <div><dt>Nuits</dt><dd>3</dd></div>
+      <div><dt>Lieu</dt><dd>Les Martys, Aude</dd></div>
+      <div><dt>Filtre</dt><dd>Dual Band</dd></div>
+      <div><dt>Calcul Siril</dt><dd>7 h 41</dd></div>
+      <div><dt>Dates</dt><dd>30 oct. au 25 déc. 2026</dd></div>
+      <div><dt>Logiciels</dt><dd class="logis">Singularity, Siril, Photoshop, ACDSee</dd></div>
+    </dl>
+  </figure>
+</section>
+
+<section class="oeuvre" id="nore1">
+  <figure>
+    <img src="nore1.jpg" alt="L'antenne du Pic de Nore sous la Voie lactee qui traverse le champ a l'horizontale" width="1400" height="933">
+    <div class="titre"><h2>Le Pic de Nore</h2><span class="cat">Grand angle</span></div>
+    <figcaption>Le point culminant de la Montagne Noire, à 1 211 mètres, avec l'antenne de télédiffusion qu'on aperçoit depuis Les Martys. La Voie lactée traverse le champ à l'horizontale et le feu du balisage aérien noie le pied du pylône dans son halo.</figcaption>
+    <dl class="fiche">
+      <div><dt>Pose</dt><dd class="fort">10 s</dd></div>
+      <div><dt>Sensibilité</dt><dd>10000 ISO</dd></div>
+      <div><dt>Focale</dt><dd>14 mm</dd></div>
+      <div><dt>Ouverture</dt><dd>f/2,8</dd></div>
+      <div><dt>Boîtier</dt><dd>Nikon D850</dd></div>
+      <div><dt>Lieu</dt><dd>Pic de Nore, Aude</dd></div>
+      <div><dt>Date</dt><dd>7 sept. 2026, 21 h 34</dd></div>
+      <div><dt>Logiciels</dt><dd class="logis">Camera Raw, ACDSee</dd></div>
+    </dl>
+  </figure>
+</section>
+
+<section class="oeuvre" id="nore2">
+  <figure>
+    <img src="nore2.jpg" alt="L'antenne du Pic de Nore en diagonale, la Voie lactee sur la droite" width="1020" height="1400">
+    <div class="titre"><h2>L'antenne couchée</h2><span class="cat">Pic de Nore</span></div>
+    <figcaption>Vingt minutes plus tard, le même pylône pris en diagonale. Le ciel bascule, la Voie lactée se redresse sur la droite et les nuages restés au fond de la vallée accrochent la lumière du balisage.</figcaption>
+    <dl class="fiche">
+      <div><dt>Pose</dt><dd class="fort">5 s</dd></div>
+      <div><dt>Sensibilité</dt><dd>16000 ISO</dd></div>
+      <div><dt>Focale</dt><dd>14 mm</dd></div>
+      <div><dt>Ouverture</dt><dd>f/2,8</dd></div>
+      <div><dt>Boîtier</dt><dd>Nikon D850</dd></div>
+      <div><dt>Lieu</dt><dd>Pic de Nore, Aude</dd></div>
+      <div><dt>Date</dt><dd>7 sept. 2026, 21 h 56</dd></div>
+      <div><dt>Logiciels</dt><dd class="logis">Camera Raw, ACDSee</dd></div>
+    </dl>
+  </figure>
+</section>
+
+<section class="oeuvre" id="m13">
+  <figure>
+    <img src="m13.jpg" alt="L'amas globulaire d'Hercule, des milliers d'etoiles resolues, avec une petite galaxie en haut a droite" width="965" height="1400">
+    <div class="titre"><h2>L'amas d'Hercule</h2><span class="cat">M 13</span><span class="neuf">Nouveau</span></div>
+    <figcaption>Quelques centaines de milliers d'étoiles liées par la gravité en une sphère vieille de plus de dix milliards d'années, parmi les plus anciennes de notre galaxie. La petite tache allongée en haut à droite est NGC 6207, une galaxie bien plus lointaine qui se trouve par hasard dans la même direction.</figcaption>
+    <dl class="fiche">
+      <div><dt>Instrument</dt><dd class="fort">Vespera Pro 2</dd></div>
+      <div><dt>Champ</dt><dd>1,6° × 1,6°</dd></div>
+      <div><dt>Lieu</dt><dd>Les Martys, Aude</dd></div>
+      <div><dt>Logiciels</dt><dd class="logis">Singularity, SkyColor</dd></div>
+    </dl>
+  </figure>
+</section>
+
+<section class="oeuvre" id="m17">
+  <figure>
+    <img src="m17.jpg" alt="La nebuleuse Omega, nuage de gaz ambre traverse de filaments sombres" width="936" height="1400">
+    <div class="titre"><h2>La nébuleuse Oméga</h2><span class="cat">M 17</span></div>
+    <figcaption>Une pouponnière d'étoiles à 5 500 années-lumière, dans le Sagittaire. Le gaz brille parce que les jeunes étoiles massives nées à l'intérieur l'ionisent. Les zones sombres sont des nuages de poussière vus en silhouette.</figcaption>
+    <dl class="fiche">
+      <div><dt>Intégration</dt><dd class="fort">1 h 14</dd></div>
+      <div><dt>Images empilées</dt><dd>445</dd></div>
+      <div><dt>Pose unitaire</dt><dd>10 s</dd></div>
+      <div><dt>Nuits</dt><dd>1</dd></div>
+      <div><dt>Lieu</dt><dd>Les Martys, Aude</dd></div>
+      <div><dt>Filtre</dt><dd>Dual Band</dd></div>
+      <div><dt>Calcul Siril</dt><dd>2 h 44</dd></div>
+      <div><dt>Date</dt><dd>14 oct. 2026</dd></div>
+      <div><dt>Logiciels</dt><dd class="logis">Singularity, Siril, Photoshop, ACDSee</dd></div>
+    </dl>
+  </figure>
+</section>
+
+<section class="oeuvre" id="sardaigne">
+  <figure>
+    <img src="sardaigne.jpg" alt="La Voie lactee dressee a la verticale au-dessus d'une crete sombre, en Sardaigne" width="933" height="1400">
+    <div class="titre"><h2>La Voie lactée en Sardaigne</h2><span class="cat">Grand angle</span></div>
+    <figcaption>Notre galaxie vue par la tranche, de l'intérieur. La bande sombre qui la coupe sur toute sa hauteur n'est pas un vide, mais de la poussière interstellaire qui masque les étoiles de l'arrière-plan. Les taches rouges posées sur la crête sont les nébuleuses du Sagittaire, là où se trouve le centre de la galaxie.</figcaption>
+    <dl class="fiche">
+      <div><dt>Pose</dt><dd class="fort">15 s</dd></div>
+      <div><dt>Sensibilité</dt><dd>6400 ISO</dd></div>
+      <div><dt>Focale</dt><dd>14 mm</dd></div>
+      <div><dt>Ouverture</dt><dd>f/2,8</dd></div>
+      <div><dt>Boîtier</dt><dd>Nikon D850</dd></div>
+      <div><dt>Lieu</dt><dd>Gola su Gorropu, Sardaigne</dd></div>
+      <div><dt>Date</dt><dd>16 août 2020</dd></div>
+      <div><dt>Logiciels</dt><dd class="logis">Camera Raw, Photoshop</dd></div>
+    </dl>
+  </figure>
+</section>
+
+<section class="oeuvre" id="ngc1023">
+  <figure>
+    <img src="ngc1023.jpg" alt="La galaxie lenticulaire NGC 1023 dans un champ tres dense d'etoiles" width="1396" height="1400">
+    <div class="titre"><h2>La lenticulaire de Persée</h2><span class="cat">NGC 1023</span><span class="neuf">Nouveau</span></div>
+    <figcaption>Une galaxie sans bras spiraux, à mi-chemin entre les spirales et les elliptiques. Elle a épuisé le gaz qui lui permettait de fabriquer des étoiles et ne garde qu'un disque lisse. Le champ est si dense parce qu'on regarde à travers le bras de Persée de notre propre galaxie.</figcaption>
+    <dl class="fiche">
+      <div><dt>Intégration</dt><dd class="fort">2 h 52</dd></div>
+      <div><dt>Lieu</dt><dd>Thuir, Pyrénées-Orientales</dd></div>
+      <div><dt>Filtre</dt><dd>aucun</dd></div>
+      <div><dt>Instrument</dt><dd>Vespera Pro 2</dd></div>
+      <div><dt>Champ</dt><dd>1,6° × 1,6°</dd></div>
+      <div><dt>Date</dt><dd>14 oct. 2026</dd></div>
+      <div><dt>Logiciels</dt><dd class="logis">Singularity, SkyColor</dd></div>
+    </dl>
+  </figure>
+</section>
+
+<section class="oeuvre" id="pises3">
+  <figure>
+    <img src="pises3.jpg" alt="La Voie lactee en diagonale au-dessus du lac des Pises, avec son reflet dans l'eau et la trainee lumineuse de Jupiter" width="934" height="1400">
+    <div class="titre"><h2>Le reflet</h2><span class="cat">Lac des Pises</span><span class="neuf">Nouveau</span></div>
+    <figcaption>Un an avant les deux images qui suivent, au même endroit. L'horizon est volontairement basculé, ce qui dresse la Voie lactée et son reflet dans l'eau sur la même diagonale. Le trait lumineux posé sur le lac est le reflet de Jupiter, alors à dix-sept degrés au-dessus de l'horizon sud-sud-ouest, en plein Sagittaire. Saturne l'accompagnait huit degrés plus à l'est, trois mois avant leur grande conjonction du 21 décembre 2020. La lueur orangée au ras des crêtes n'est pas une aurore, mais l'éclairage des villes de la plaine qui remonte dans le ciel.</figcaption>
+    <dl class="fiche">
+      <div><dt>Pose</dt><dd class="fort">15 s</dd></div>
+      <div><dt>Sensibilité</dt><dd>6400 ISO</dd></div>
+      <div><dt>Focale</dt><dd>14 mm</dd></div>
+      <div><dt>Ouverture</dt><dd>f/2,8</dd></div>
+      <div><dt>Boîtier</dt><dd>Nikon D850</dd></div>
+      <div><dt>Lieu</dt><dd>Lac des Pises, 1 250 m</dd></div>
+      <div><dt>Date</dt><dd>17 sept. 2020, 23 h 23</dd></div>
+      <div><dt>Logiciels</dt><dd class="logis">Camera Raw</dd></div>
+    </dl>
+  </figure>
+</section>
+
+<section class="oeuvre" id="pises">
+  <figure>
+    <img src="pises.jpg" alt="Le lac des Pises au crepuscule, ciel rose et bleu reflete dans l'eau, premieres etoiles" width="1400" height="933">
+    <div class="titre"><h2>Le lac des Pises</h2><span class="cat">Grand angle</span></div>
+    <figcaption>Une heure après le coucher du soleil, les premières étoiles percent au-dessus des cirrus encore éclairés par en dessous. Le lac est à 1 250 mètres sur le versant sud-ouest de l'Aigoual, au cœur du Parc national des Cévennes, labellisé réserve internationale de ciel étoilé en 2018.</figcaption>
+    <dl class="fiche">
+      <div><dt>Pose</dt><dd class="fort">15 s</dd></div>
+      <div><dt>Sensibilité</dt><dd>3200 ISO</dd></div>
+      <div><dt>Focale</dt><dd>14 mm</dd></div>
+      <div><dt>Ouverture</dt><dd>f/2,8</dd></div>
+      <div><dt>Boîtier</dt><dd>Nikon D850</dd></div>
+      <div><dt>Lieu</dt><dd>Lac des Pises, 1 250 m</dd></div>
+      <div><dt>Date</dt><dd>9 oct. 2021, 20 h 17</dd></div>
+      <div><dt>Logiciels</dt><dd class="logis">NX Studio</dd></div>
+    </dl>
+  </figure>
+</section>
+
+<section class="oeuvre" id="pises2">
+  <figure>
+    <img src="pises2.jpg" alt="La Voie lactee d'automne au-dessus des arbres, avec la galaxie d'Andromede a gauche" width="933" height="1400">
+    <div class="titre"><h2>Deux heures du matin</h2><span class="cat">Lac des Pises</span></div>
+    <figcaption>Six heures plus tard, au même endroit. La Voie lactée d'automne descend vers les arbres, coupée sur toute sa longueur par la Grande Faille, un couloir de poussière froide qui masque les étoiles de l'arrière-plan. À gauche, la petite tache allongée est la galaxie d'Andromède.</figcaption>
+    <dl class="fiche">
+      <div><dt>Pose</dt><dd class="fort">13 s</dd></div>
+      <div><dt>Sensibilité</dt><dd>25600 ISO</dd></div>
+      <div><dt>Focale</dt><dd>14 mm</dd></div>
+      <div><dt>Ouverture</dt><dd>f/2,8</dd></div>
+      <div><dt>Boîtier</dt><dd>Nikon D850</dd></div>
+      <div><dt>Lieu</dt><dd>Lac des Pises, 1 250 m</dd></div>
+      <div><dt>Date</dt><dd>10 oct. 2021, 2 h 07</dd></div>
+      <div><dt>Logiciels</dt><dd class="logis">NX Studio</dd></div>
+    </dl>
+  </figure>
+</section>
+
+<style>
+  .mode-emploi{max-width:920px;margin:0 auto;padding:0 20px 84px}
+  .mode-emploi .cadre{border:1px solid var(--trait);border-top:2px solid var(--ambre);
+                      border-radius:2px;background:var(--fond-carte);padding:34px 32px 30px}
+  .mode-emploi h2{font-family:var(--display);font-weight:300;font-size:clamp(1.6rem,3.6vw,2.1rem);
+                  margin:0 0 6px;line-height:1.15}
+  .mode-emploi .texte{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+                      gap:4px 34px;margin-top:18px}
+  .mode-emploi p{color:var(--discret);margin:0 0 14px;max-width:46ch}
+  .mode-emploi b{font-weight:400;color:var(--texte)}
+  @media (max-width:640px){.mode-emploi .cadre{padding:28px 22px 22px}}
+</style>
+<section class="mode-emploi">
+  <div class="cadre">
+    <h2>Cette page continue de grandir</h2>
+    <div class="texte">
+      <p>Elle n'est pas figée. De nouvelles images s'y ajoutent au fil des nuits claires, parfois deux dans la même semaine, parfois aucune pendant un mois de pluie. <b>L'adresse, elle, ne change jamais.</b> Celle que vous avez reçue montrera toujours la galerie dans son état du jour.</p>
+      <p>Rien ne vous préviendra. C'est une page, pas un réseau social, personne ne reçoit de notification. Pour ne pas la perdre, mettez-la en favori, ou ajoutez-la à l'écran d'accueil de votre téléphone depuis le menu de partage de votre navigateur.</p>
+      <p>En revenant, regardez <b>la date en haut de page</b>. Elle dit quand la galerie a bougé pour la dernière fois. Les titres juste en dessous mènent directement aux nouvelles venues, signalées plus bas par un petit cartouche.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .materiel{border-top:1px solid var(--trait);background:var(--fond-carte)}
+  .materiel .dedans{max-width:920px;margin:0 auto;padding:48px 20px 68px;display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:32px}
+  .materiel h3{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ambre);margin:0 0 12px;font-weight:500}
+  .materiel ul{list-style:none;margin:0;padding:0;color:var(--discret);font-size:.94rem}
+  .materiel li{padding:3px 0}
+  .materiel li span{color:var(--texte)}
+</style>
+<footer class="materiel">
+  <div class="dedans">
+    <div>
+      <h3>Instruments</h3>
+      <ul>
+        <li><span>Vaonis Vespera Pro 2</span> pour le ciel profond</li>
+        <li>Quadruplet apochromatique</li>
+        <li>50 mm d'ouverture, 250 mm de focale, f/5</li>
+        <li>Sony IMX676, 12,5 Mpx, photosites de 2 µm</li>
+        <li><span>Nikon D850</span> pour le grand champ</li>
+        <li>CMOS rétroéclairé plein format, 35,9 × 23,9 mm</li>
+        <li>45,7 Mpx, 8 256 × 5 504, photosites de 4,35 µm</li>
+        <li>Sans filtre passe-bas, de 64 à 25 600 ISO</li>
+        <li>Zooms 14-24 mm f/2,8 et 28-300 mm f/3,5-5,6</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Champ</h3>
+      <ul>
+        <li><span>1,6° × 1,6°</span></li>
+        <li>Échantillonnage 1,6 seconde d'arc par pixel</li>
+        <li>Filtre Dual Band, Ha 656,3 nm et OIII 500,7 nm, 12 nm de bande</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Chaîne de traitement</h3>
+      <ul>
+        <li><span>Singularity</span> pour la capture</li>
+        <li><span>Siril</span> pour l'empilement</li>
+        <li>Alignement global par étoiles, rejet winsorized</li>
+        <li><span>Photoshop</span> pour les couleurs</li>
+        <li><span>ACDSee</span> pour le post-traitement et l'export</li>
+        <li><span>SkyColor</span> pour les images traitées sur la tablette</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
