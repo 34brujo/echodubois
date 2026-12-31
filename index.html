@@ -566,6 +566,12 @@
   .mode-emploi p{color:var(--discret);margin:0 0 14px;max-width:46ch}
   .mode-emploi b{font-weight:400;color:var(--texte)}
   @media (max-width:640px){.mode-emploi .cadre{padding:28px 22px 22px}}
+  .mode-emploi .pose{margin-top:20px;padding-top:20px;border-top:1px solid var(--trait)}
+  .mode-emploi button{font:inherit;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ambre);background:transparent;border:1px solid var(--ambre);border-radius:2px;
+    padding:11px 20px;cursor:pointer;transition:background .25s ease,color .25s ease}
+  .mode-emploi button:hover{background:var(--ambre);color:#070a10}
+  .mode-emploi .aide{color:var(--discret);font-size:.9rem;margin:12px 0 0}
 </style>
 <section class="mode-emploi">
   <div class="cadre">
@@ -574,6 +580,10 @@
       <p>Elle n'est pas figée. De nouvelles images s'y ajoutent au fil des nuits claires, parfois deux dans la même semaine, parfois aucune pendant un mois de pluie. <b>L'adresse, elle, ne change jamais.</b> Celle que vous avez reçue montrera toujours la galerie dans son état du jour.</p>
       <p>Rien ne vous préviendra. C'est une page, pas un réseau social, personne ne reçoit de notification. Pour ne pas la perdre, mettez-la en favori, ou ajoutez-la à l'écran d'accueil de votre téléphone depuis le menu de partage de votre navigateur.</p>
       <p>En revenant, regardez <b>la date en haut de page</b>. Elle dit quand la galerie a bougé pour la dernière fois. Les titres juste en dessous mènent directement aux nouvelles venues, signalées plus bas par un petit cartouche.</p>
+    </div>
+    <div class="pose" hidden>
+      <button type="button" id="installer">Installer sur mon écran d'accueil</button>
+      <p class="aide" id="aide-ios" hidden>Sur iPhone, bouton Partager puis « Sur l'écran d'accueil ».</p>
     </div>
   </div>
 </section>
@@ -624,5 +634,42 @@
   </div>
 </footer>
 
+<script>
+(function () {
+  var pose = document.querySelector('.mode-emploi .pose');
+  var bouton = document.getElementById('installer');
+  var aide = document.getElementById('aide-ios');
+  var invite = null;
+
+  // Chrome et Edge previennent qu'une installation est possible : on garde la main
+  // pour la proposer quand le visiteur le decide, au lieu d'une banniere fugace.
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    invite = e;
+    if (pose) pose.hidden = false;
+  });
+
+  if (bouton) bouton.addEventListener('click', function () {
+    if (!invite) return;
+    invite.prompt();
+    invite.userChoice.then(function () { invite = null; if (pose) pose.hidden = true; });
+  });
+
+  window.addEventListener('appinstalled', function () { if (pose) pose.hidden = true; });
+
+  // iOS ne propose rien tout seul : on affiche la marche a suivre
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  var autonome = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+  if (ios && !autonome && pose && aide && bouton) {
+    bouton.hidden = true; aide.hidden = false; pose.hidden = false;
+  }
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+})();
+</script>
 </body>
 </html>
