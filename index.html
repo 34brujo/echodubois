@@ -115,6 +115,12 @@
          padding-bottom:2px;transition:border-color .25s ease}
   .maj a:hover,.maj a:focus-visible{border-color:var(--ambre)}
   .maj .arr{color:var(--discret)}
+  .aide .titre-aide{color:var(--texte);margin:0 0 10px;font-size:.95rem}
+  .aide ol{margin:0;padding-left:1.25em;color:var(--discret);font-size:.92rem;line-height:1.65}
+  .aide li{padding:3px 0}
+  .aide li b{color:var(--texte);font-weight:500}
+  .aide .ios-part{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--ambre)}
+  .aide .repli{margin:12px 0 0;color:var(--discret);font-size:.86rem;font-style:italic}
   .maj.rappel{margin-top:14px}
   .maj.rappel a{color:var(--discret);font-size:.8rem;letter-spacing:.1em;border-bottom-color:transparent}
   .maj.rappel a:hover,.maj.rappel a:focus-visible{color:var(--texte);border-bottom-color:var(--ambre)}
@@ -607,7 +613,15 @@
     </div>
     <div class="pose" hidden>
       <button type="button" id="installer">Installer sur mon écran d'accueil</button>
-      <p class="aide" id="aide-ios" hidden>Sur iPhone, bouton Partager puis « Sur l'écran d'accueil ».</p>
+      <div class="aide" id="aide-ios" hidden>
+        <p class="titre-aide">Sur iPhone, en trois gestes</p>
+        <ol>
+          <li>Touchez <svg class="ios-part" viewBox="0 0 24 24" role="img" aria-label="icone Partager"><path d="M12 3v11M12 3l-3.2 3.2M12 3l3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M7.4 10H6.2A1.2 1.2 0 0 0 5 11.2v8.1A1.7 1.7 0 0 0 6.7 21h10.6a1.7 1.7 0 0 0 1.7-1.7v-8.1A1.2 1.2 0 0 0 17.8 10h-1.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg> en bas de l'écran.</li>
+          <li><b>Faites défiler la liste vers le bas.</b> Elle est plus longue qu'elle n'en a l'air, la ligne cherchée est tout en bas.</li>
+          <li>Choisissez <b>Sur l'écran d'accueil</b>.</li>
+        </ol>
+        <p class="repli">Plus simple encore, gardez le message qui vous a amené ici. Le lien y reste.</p>
+      </div>
     </div>
   </div>
 </section>
