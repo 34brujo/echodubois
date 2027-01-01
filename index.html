@@ -117,7 +117,6 @@
          padding-bottom:2px;transition:border-color .25s ease}
   .maj a:hover,.maj a:focus-visible{border-color:var(--ambre)}
   .maj .arr{color:var(--discret)}
-  .mode-emploi .partage{color:var(--texte)}
   .aide .titre-aide{color:var(--texte);margin:0 0 10px;font-size:.95rem}
   .aide ol{margin:0;padding-left:1.25em;color:var(--discret);font-size:.92rem;line-height:1.65}
   .aide li{padding:3px 0}
@@ -612,7 +611,7 @@
     <div class="texte">
       <p>Elle n'est pas figée. De nouvelles images s'y ajoutent au fil des nuits claires, parfois deux dans la même semaine, parfois aucune pendant un mois de pluie. <b>L'adresse, elle, ne change jamais.</b> Celle que vous avez reçue montrera toujours la galerie dans son état du jour.</p>
       <p>Rien ne vous préviendra. C'est une page, pas un réseau social, personne ne reçoit de notification. Pour ne pas la perdre, mettez-la en favori, ou ajoutez-la à l'écran d'accueil de votre téléphone depuis le menu de partage de votre navigateur.</p>
-      <p class="partage">Faites-la circuler librement. Si quelqu'un autour de vous aime le ciel, envoyez-lui simplement cette adresse.</p>
+      <p>Faites-la circuler librement. Si quelqu'un autour de vous aime le ciel, envoyez-lui simplement cette adresse.</p>
       <p>En revenant, regardez <b>la date en haut de page</b>. Elle dit quand la galerie a bougé pour la dernière fois. Les titres juste en dessous mènent directement aux nouvelles venues, signalées plus bas par un petit cartouche.</p>
     </div>
     <div class="pose" hidden>
@@ -720,7 +719,7 @@
   if (ecrire) ecrire.addEventListener('click', function (e) {
     e.preventDefault();
     var a = 'moc.liamg@ojurb43'.split('').reverse().join('');
-    window.location.href = 'mailto:' + a + '?subject=' + encodeURIComponent("L'Écho du Bois");
+    window.location.href = 'mailto:' + a + '?subject=' + encodeURIComponent("L'echo du bois");
   });
 
   if ('serviceWorker' in navigator) {
