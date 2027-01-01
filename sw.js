@@ -3,7 +3,7 @@
 // Les images portent une empreinte dans leur adresse (?v=...), donc une image
 // modifiée change d'adresse et n'est jamais servie périmée depuis le cache.
 
-const CACHE = 'echo-du-bois-v2';
+const CACHE = 'echo-du-bois-v3';
 const SOCLE = ['./', './index.html', './manifest.json', './icone-192.png', './icone-512.png'];
 
 self.addEventListener('install', e => {
