@@ -53,6 +53,8 @@
   .bandeau{max-width:920px;margin:0 auto;padding:76px 20px 44px}
   .bandeau h1{font-family:var(--display);font-weight:300;font-size:clamp(2.8rem,8vw,4.6rem);line-height:1;margin:0;text-wrap:balance}
   .bandeau .lieu{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ambre);margin:0 0 16px}
+  .bandeau .soustitre{font-family:var(--display);font-size:clamp(1.05rem,2.6vw,1.35rem);font-style:italic;
+    color:var(--ambre);margin:10px 0 0;max-width:none;letter-spacing:.01em}
   .bandeau p{max-width:58ch;color:var(--discret);margin:26px 0 0}
   .bandeau em{font-family:var(--display);font-style:italic;font-size:1.15em;color:var(--texte)}
   .maj{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:30px 0 0;
@@ -101,6 +103,7 @@
   </svg>
   <p class="lieu">Les Martys · Montagne Noire · Aude</p>
   <h1>L'Écho du Bois</h1>
+  <p class="soustitre">Astrophotographie en Montagne Noire</p>
   <p><em>Au-dessus de la forêt court la ligne où la cime des hêtres rencontre les étoiles. Ces images naissent de cette rencontre.</em> La plupart sont prises depuis la forêt et ses lacs, sous un ciel de classe 3 à 4. Quelques images viennent de nuits passées plus loin. Certaines sont des grands angles au reflex, le paysage sous le ciel en une seule pose. D'autres sont du ciel profond au télescope, l'addition de centaines de poses de dix secondes superposées image par image.</p>
   <p class="maj"><span class="point"></span>Mise à jour le <b>1er janvier 2027</b><span>25 images</span></p>
   <p class="maj"><span class="arr">Dernières arrivées</span><a href="#m74">La galaxie Fantôme</a><a href="#ngc253">La galaxie du Sculpteur</a><a href="#vezoles">La plaine jusqu'au Canigou</a><a href="#gorropu">Le fond du canyon</a></p>
@@ -115,6 +118,7 @@
          padding-bottom:2px;transition:border-color .25s ease}
   .maj a:hover,.maj a:focus-visible{border-color:var(--ambre)}
   .maj .arr{color:var(--discret)}
+  .mode-emploi .partage{color:var(--texte)}
   .aide .titre-aide{color:var(--texte);margin:0 0 10px;font-size:.95rem}
   .aide ol{margin:0;padding-left:1.25em;color:var(--discret);font-size:.92rem;line-height:1.65}
   .aide li{padding:3px 0}
@@ -609,6 +613,7 @@
     <div class="texte">
       <p>Elle n'est pas figée. De nouvelles images s'y ajoutent au fil des nuits claires, parfois deux dans la même semaine, parfois aucune pendant un mois de pluie. <b>L'adresse, elle, ne change jamais.</b> Celle que vous avez reçue montrera toujours la galerie dans son état du jour.</p>
       <p>Rien ne vous préviendra. C'est une page, pas un réseau social, personne ne reçoit de notification. Pour ne pas la perdre, mettez-la en favori, ou ajoutez-la à l'écran d'accueil de votre téléphone depuis le menu de partage de votre navigateur.</p>
+      <p class="partage">Faites-la circuler librement. Si quelqu'un autour de vous aime le ciel, envoyez-lui simplement cette adresse.</p>
       <p>En revenant, regardez <b>la date en haut de page</b>. Elle dit quand la galerie a bougé pour la dernière fois. Les titres juste en dessous mènent directement aux nouvelles venues, signalées plus bas par un petit cartouche.</p>
     </div>
     <div class="pose" hidden>
