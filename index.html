@@ -101,9 +101,8 @@
     </g>
     <path d="M12 78.6 Q50 75.4 88 78.6" fill="none" stroke="#c8883f" stroke-width="1" opacity=".5"/>
   </svg>
-  <p class="lieu">Les Martys · Montagne Noire · Aude</p>
   <h1>L'Écho du Bois</h1>
-  <p class="soustitre">Astrophotographie en Montagne Noire</p>
+  <p class="soustitre">Astrophotographie aux Martys, en Montagne Noire</p>
   <p><em>Au-dessus de la forêt court la ligne où la cime des hêtres rencontre les étoiles. Ces images naissent de cette rencontre.</em> La plupart sont prises depuis la forêt et ses lacs, sous un ciel de classe 3 à 4. Quelques images viennent de nuits passées plus loin. Certaines sont des grands angles au reflex, le paysage sous le ciel en une seule pose. D'autres sont du ciel profond au télescope, l'addition de centaines de poses de dix secondes superposées image par image.</p>
   <p class="maj"><span class="point"></span>Mise à jour le <b>1er janvier 2027</b><span>25 images</span></p>
   <p class="maj"><span class="arr">Dernières arrivées</span><a href="#m74">La galaxie Fantôme</a><a href="#ngc253">La galaxie du Sculpteur</a><a href="#vezoles">La plaine jusqu'au Canigou</a><a href="#gorropu">Le fond du canyon</a></p>
@@ -638,6 +637,8 @@
   .materiel ul{list-style:none;margin:0;padding:0;color:var(--discret);font-size:.94rem}
   .materiel li{padding:3px 0}
   .materiel li span{color:var(--texte)}
+  .materiel a.mail{color:var(--ambre);text-decoration:none;border-bottom:1px solid var(--trait)}
+  .materiel a.mail:hover,.materiel a.mail:focus-visible{border-color:var(--ambre)}
 </style>
 <footer class="materiel">
   <div class="dedans">
@@ -674,6 +675,13 @@
         <li><span>SkyColor</span> pour les images traitées sur la tablette</li>
       </ul>
     </div>
+    <div>
+      <h3>Écrire</h3>
+      <ul>
+        <li><a href="#" id="ecrire" class="mail">Envoyer un message</a></li>
+        <li>Une question, une remarque, un lieu d'observation à conseiller.</li>
+      </ul>
+    </div>
   </div>
 </footer>
 
@@ -706,6 +714,14 @@
   if (ios && !autonome && pose && aide && bouton) {
     bouton.hidden = true; aide.hidden = false; pose.hidden = false;
   }
+
+  // l'adresse est stockee a l'envers : les robots aspirateurs ne la voient pas
+  var ecrire = document.getElementById('ecrire');
+  if (ecrire) ecrire.addEventListener('click', function (e) {
+    e.preventDefault();
+    var a = 'rf.oohay@reyobdralliap'.split('').reverse().join('');
+    window.location.href = 'mailto:' + a + '?subject=' + encodeURIComponent("L'Écho du Bois");
+  });
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
