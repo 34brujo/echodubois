@@ -11,6 +11,7 @@ reste en cache.
 Usage, depuis le dossier du depot :
     python3 publier.py
 """
+import datetime
 import hashlib, io, os, re, sys
 
 DOSSIER = os.path.dirname(os.path.abspath(__file__))
