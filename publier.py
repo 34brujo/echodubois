@@ -22,8 +22,25 @@ def empreinte(chemin):
         return hashlib.sha256(f.read()).hexdigest()[:8]
 
 
+MOIS = ("janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet",
+        "aout", "septembre", "octobre", "novembre", "decembre")
+ACCENTS = {"fevrier": "f\u00e9vrier", "aout": "ao\u00fbt", "decembre": "d\u00e9cembre"}
+
+
+def date_du_jour(texte):
+    """Met la ligne de mise a jour a la date du jour, pour ne plus l'oublier."""
+    d = datetime.date.today()
+    mois = ACCENTS.get(MOIS[d.month - 1], MOIS[d.month - 1])
+    jour = "1er" if d.day == 1 else str(d.day)
+    neuf = "Mise \u00e0 jour le <b>%s %s %d</b>" % (jour, mois, d.year)
+    return re.sub(r"Mise \u00e0 jour le <b>[^<]*</b>", neuf, texte), neuf
+
+
+
 def main():
     h = io.open(PAGE, encoding="utf-8").read()
+    h, ligne = date_du_jour(h)
+    print(ligne.replace("<b>", "").replace("</b>", ""))
     vus, manquants = [], []
 
     def remplace(m):
