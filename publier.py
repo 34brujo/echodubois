@@ -38,9 +38,31 @@ def date_du_jour(texte):
 
 
 
+def trois_dernieres(texte):
+    """Ne garde que les trois dernieres arrivees, badges compris."""
+    bloc = re.search(r'(<p class="maj"><span class="arr">[^<]*</span>)(.*?)(</p>)', texte, re.S)
+    liens = re.findall(r'<a href="#([^"]+)">.*?</a>', bloc.group(2))
+    gardes = liens[:3]
+    neufs = "".join(re.findall(r'<a href="#[^"]+">.*?</a>', bloc.group(2))[:3])
+    texte = texte.replace(bloc.group(0), bloc.group(1) + neufs + bloc.group(3))
+    # le badge Nouveau suit exactement cette liste
+    def badge(m):
+        sid, corps = m.group(1), m.group(2)
+        corps = corps.replace('<span class="neuf">Nouveau</span>', "")
+        if sid in gardes:
+            corps = corps.replace("</span></div>", '</span><span class="neuf">Nouveau</span></div>', 1)
+        return '<section class="oeuvre" id="%s">%s</section>' % (sid, corps)
+
+    texte = re.sub(r'<section class="oeuvre" id="([^"]+)">(.*?)</section>', badge, texte, flags=re.S)
+    return texte, gardes
+
+
+
 def main():
     h = io.open(PAGE, encoding="utf-8").read()
     h, ligne = date_du_jour(h)
+    h, gardes = trois_dernieres(h)
+    print("dernieres arrivees : " + ", ".join(gardes))
     print(ligne.replace("<b>", "").replace("</b>", ""))
     vus, manquants = [], []
 
